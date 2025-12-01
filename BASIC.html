@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAPPY ANNIVERSARY, DARLING.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+  </head>
+
+  <body
+    class="flex justify-center items-center h-screen bg-cover bg-center"
+    style="background-image: url('bg.jpg');"
+  >
+    <div
+      class="bg-white border px-10 py-8 border-4 border-gray-300 shadow-lg shadow-blue-300 rounded-xl text-center animate__animated animate__backInDown m-8 w-80"
+      id="kartu"
+    >
+      <h1 class="text-3xl">HAPPY ANNIVERSARY</h1>
+      <h1
+        class="text-4xl text-blue-500 font-bold animate__animated animate__pulse animate__infinite"
+      >
+        DARLING
+      </h1>
+
+      <button
+        class="p-2 bg-blue-600 text-white rounded mt-5 hover:bg-blue-900 transition ease-in w-full animate__animated animate__delay-1s animate__tada"
+        onclick="handleClick()"
+      >
+        Click Here, my wife
+      </button>
+    </div>
+
+    <!-- Musik -->
+    <audio id="bgMusic" src="lagu.mp3" loop></audio>
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+
+    <script>
+      const music = document.getElementById("bgMusic");
+      const kartu = document.getElementById("kartu");
+
+      function handleClick() {
+        // Mainkan musik (berhasil karena user klik)
+        music.play().catch(() => {});
+
+        // Confetti
+        confetti({
+          particleCount: 120,
+          spread: 70,
+          origin: { y: 0.6 },
+        });
+
+        // Ubah kartu jadi ucapan
+        kartu.innerHTML = `
+          <h1 class="font-semibold animate__animated animate__zoomIn">
+            Happy 1st Anniversary, love.<br><br>
+            I’m so grateful God sent you into my life — meeting you is the best thing that ever happened to me.
+            Thank you for staying with me through my clingy moments and all my nonsense.<br><br>
+            I hope we stay together for a long time… like marry-you, have-cute-kids, cozy-house, and own 50% of BCA, BNI, Mandiri, and every bank ever — kind of long.<br><br>
+            I love you so much. Thank you for being my favorite person, my comfort, and my home.
+          </h1>
+
+          <h2 class="mt-3 animate__animated animate__fadeIn">
+            From: Alfarizi — Future Husband.
+          </h2>
+
+          <button
+            class="p-2 bg-slate-600 text-white rounded mt-5 hover:bg-slate-900 transition w-full animate__animated animate__delay-1s animate__tada"
+            onclick="closeCard()"
+          >
+            Tutup
+          </button>
+        `;
+      }
+
+      function closeCard() {
+        music.pause();
+        music.currentTime = 0;
+        location.reload();
+      }
+    </script>
+  </body>
+</html>
